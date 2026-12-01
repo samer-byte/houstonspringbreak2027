@@ -199,6 +199,7 @@ const footer = `<footer>
       <li><a href="/#faq">FAQ</a></li>
       <li><a href="/links/">All links</a></li>
       <li><a href="${P.instagram}">Instagram</a></li>
+      <li><a href="https://apps.apple.com/us/app/houston-spring-break/id6836548082">iPhone app</a></li>
     </ul>
     </nav>
     <p class="foot-base">Presented by @houston_springbreak · Houston Spring Break 2027 · Houston, TX<br>An independent event. Not affiliated with or endorsed by any college or university.</p>
