@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyPixel } from './pixel.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://houstonspringbreak2027.com';
@@ -717,6 +718,8 @@ ${WEEKS.map(w => `- [Week ${w}](${SITE}/week-${w}/): ${D.weeks[w].label} lineup,
 - Instagram: ${P.instagram}
 `;
 W(path.join(ROOT, 'llms.txt'), llms);
+
+applyPixel(ROOT);   // Meta pixel + its two hosts in each page's security policy (before the sitemap hashes the pages)
 
 // ---------- sitemap with real lastmod (content hash; the date moves only when a page's HTML changes) ----------
 const LM_PATH = path.join(ROOT, '_src/lastmod.json');
