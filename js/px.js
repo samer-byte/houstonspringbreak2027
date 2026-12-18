@@ -10,8 +10,16 @@
     document.head.appendChild(s);
   }
   window.fbq('init', ID); window.fbq('track', 'PageView');
+  // A visitor who came from a paid Meta ad keeps that credit for this visit: their Posh ticket links
+  // carry ?t=metaads (the Posh label for Meta ads) in place of the site's own label. Ads 12/18/2026.
+  var AD = 'metaads', q = new URLSearchParams(location.search);
+  try {
+    if (/^(meta|facebook|instagram|fb|ig)$/i.test(q.get('utm_source') || '') || q.has('fbclid')) sessionStorage.setItem('hsb_t', AD);
+  } catch (x) {}
+  var fromAd = function () { try { return sessionStorage.getItem('hsb_t') === AD; } catch (x) { return false; } };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    if (fromAd() && /(^|\.)posh\.vip$/.test(a.hostname)) { var u = new URL(a.href); u.searchParams.set('t', AD); a.href = u.toString(); }
     var h = a.href, kind = /eventbrite\.com/.test(h) ? 'eventbrite' : /posh\.vip/.test(h) ? 'posh' : /apps\.apple\.com/.test(h) ? 'app' : '';
     if (kind) window.fbq('track', 'Lead', { content_name: kind === 'app' ? 'app' : 'ticket', content_category: kind, source: 'houstonspringbreak2027.com' });
     if (kind === 'eventbrite' || kind === 'posh') window.fbq('track', 'InitiateCheckout', { content_category: kind, source: 'houstonspringbreak2027.com' });
